@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: opal-dairy
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 2 app:app
+    healthCheckPath: /health
+    disk:
+      name: dairy-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DB_PATH
+        value: /var/data/dairy.db
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.11.15

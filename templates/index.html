@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ shop.name if shop.name and shop.name != 'Your Dairy Name' else 'Opal Dairy' }} — Purity in Every Drop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e1312;
+  --surface:#141b19;
+  --surface-2:#1b2421;
+  --ink:#f4f1ea;
+  --muted:#b7b2a6;
+  --gold:#c8b07a;
+  --emerald:#163a2a;
+  --line:rgba(244,241,234,.14);
+  --cream:#ebe6dc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{overflow-x:hidden;padding-bottom:96px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.display{font-family:Syne,Inter,sans-serif;text-transform:uppercase;letter-spacing:-.02em;line-height:.95}
+.script{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;color:var(--gold)}
+.kicker{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--gold);opacity:.7}
+
+/* Top Navigation */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;padding:16px clamp(18px,4vw,44px);display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(180deg,rgba(14,19,18,.82),rgba(14,19,18,0));backdrop-filter:blur(8px);transition:background .3s}
+.nav.scrolled{background:rgba(14,19,18,.9);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:Syne,sans-serif;font-weight:700;letter-spacing:.08em;font-size:.95rem;text-transform:uppercase}
+.brand svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.6}
+.nav-links{display:flex;gap:28px;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,234,.82)}
+.nav-links a:hover{color:var(--gold)}
+.pill-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:var(--ink);color:#111;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:0;transition:transform .2s,background .2s}
+.pill-btn:hover{background:var(--gold);transform:translateY(-1px)}
+.pill-btn.ghost{background:rgba(244,241,234,.1);color:var(--ink);border:1px solid var(--line)}
+.pill-btn.ghost:hover{background:var(--ink);color:#111}
+@media(max-width:860px){.nav-links{display:none}}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:86px clamp(18px,4vw,44px) 34px;background:url('/static/images/hero-pasture.jpg') center/cover no-repeat;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,rgba(14,19,18,.18) 0%,rgba(14,19,18,.68) 72%,rgba(14,19,18,.92) 100%);pointer-events:none}
+.hero>*{position:relative;z-index:2}
+.purity-word{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(4.2rem,17.5vw,15.5rem);line-height:.84;letter-spacing:-.04em;text-align:center;color:rgba(244,241,234,.92);user-select:none;margin-top:8px}
+.hero-stage{position:relative;display:grid;place-items:center;min-height:360px;margin:-44px 0 -20px}
+#bottle-canvas{width:min(100%,460px);height:clamp(340px,48vh,480px);cursor:grab;touch-action:pan-y;display:block}
+#bottle-canvas:active{cursor:grabbing}
+.drag-hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);background:rgba(14,19,18,.65);border:1px solid var(--line);padding:5px 14px;border-radius:999px;backdrop-filter:blur(6px);pointer-events:none}
+.hero-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;padding-top:16px}
+.hero-copy{max-width:440px}
+.hero-copy h1{font-size:clamp(1.7rem,3.4vw,2.7rem);margin:10px 0 4px}
+.hero-copy .script{font-size:clamp(1.5rem,2.8vw,2.2rem);display:block;margin-bottom:18px}
+.hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.scroll-cue{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.stats{display:flex;gap:clamp(20px,3.5vw,44px);flex-wrap:wrap}
+.stat strong{display:block;font-family:Syne,sans-serif;font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:700;color:var(--ink)}
+.stat span{font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* Editorial Sections */
+.section{position:relative;padding:clamp(72px,10vw,120px) clamp(18px,4vw,44px)}
+.wrap{max-width:1240px;margin:auto}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Quote Heritage */
+.quote-sec{background:radial-gradient(ellipse 65% 55% at 50% 45%,#222d2a,#0e1312);text-align:center}
+.quote-sec blockquote{font-family:Syne,sans-serif;font-size:clamp(1.65rem,3.6vw,3.1rem);line-height:1.1;max-width:22ch;margin:0 auto 24px;text-transform:uppercase}
+.quote-sec .script{font-size:clamp(1.5rem,2.5vw,2.1rem);text-transform:none}
+.quote-sub{max-width:52ch;margin:0 auto;color:var(--muted);font-size:.95rem}
+.seal{display:inline-flex;align-items:center;justify-content:center;margin-top:34px;padding:12px 24px;border:1px solid var(--line);border-radius:999px;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+
+/* Full-bleed Cream Swirl */
+.swirl-sec{min-height:76svh;display:grid;place-items:center;text-align:center;background:url('/static/images/milk-swirl.jpg') center/cover no-repeat;color:#1b1d1b}
+.swirl-sec::after{content:"";position:absolute;inset:0;background:rgba(244,241,234,.22);pointer-events:none}
+.swirl-sec .wrap{position:relative;z-index:2}
+.swirl-sec h2{font-size:clamp(2.2rem,5.4vw,4.8rem);max-width:16ch;margin:auto;color:#1a1e1c}
+
+/* Split Dark Wood & Milk Bowl */
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.split-media{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.split-media img{display:block;width:100%;height:clamp(320px,46vw,540px);object-fit:cover;transition:transform .8s ease}
+.split-media:hover img{transform:scale(1.03)}
+.split-copy h2{font-size:clamp(1.9rem,3.8vw,3.3rem);margin:14px 0 8px}
+.split-copy .script{font-size:clamp(1.5rem,2.6vw,2.1rem);display:block;margin-bottom:18px}
+.split-copy p{color:var(--muted);max-width:42ch;font-size:.98rem}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+
+/* Full-bleed Story Banners (Farmer, HORECA, Farms) */
+.banner{position:relative;min-height:82svh;display:flex;align-items:flex-end;padding:clamp(44px,7vw,90px) clamp(18px,4vw,44px);background-size:cover;background-position:center;overflow:hidden}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,19,18,.22) 0%,rgba(14,19,18,.45) 55%,rgba(14,19,18,.88) 100%);pointer-events:none}
+.banner .wrap{position:relative;z-index:2;width:100%}
+.banner h2{font-size:clamp(2.4rem,6vw,5.4rem);margin:10px 0 12px;max-width:14ch}
+.banner p{max-width:46ch;color:rgba(244,241,234,.85);font-size:1rem}
+.banner.top-align{align-items:flex-start}
+.banner.top-align::after{background:linear-gradient(180deg,rgba(14,19,18,.82) 0%,rgba(14,19,18,.25) 50%,rgba(14,19,18,.78) 100%)}
+
+/* Order & Products Section */
+.order-sec{background:linear-gradient(180deg,#0e1312 0%,#141d1a 100%);border-top:1px solid var(--line)}
+.order-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:40px}
+.order-head h2{font-size:clamp(2rem,4.5vw,3.8rem);margin-top:10px}
+.order-head p{color:var(--muted);max-width:40ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;transition:border-color .25s,transform .25s,box-shadow .25s;transform-style:preserve-3d}
+.card.on{border-color:var(--gold);box-shadow:0 20px 50px -18px rgba(200,176,122,.28)}
+.card-art{background:linear-gradient(145deg,#192521,#111716);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;place-items:center}
+.card-art svg{width:104px;height:104px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.card-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h3{font-family:Syne,sans-serif;font-size:1.35rem}
+.card .hi{font-size:.9rem;color:var(--gold)}
+.card .rate{color:var(--muted);font-size:.92rem;margin-top:4px}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid var(--line)}
+.qty button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:1.3rem;display:grid;place-items:center;transition:background .2s,color .2s}
+.qty button:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+.qty output{font-weight:600;font-size:1rem;min-width:86px;text-align:center}
+
+/* Delivery Form */
+.checkout{margin-top:34px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.form-box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px}
+.form-box h3{font-family:Syne,sans-serif;font-size:1.25rem;margin-bottom:16px;text-transform:uppercase}
+.fields{display:grid;gap:12px}
+.fields input,.fields textarea{width:100%;font:inherit;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);transition:border-color .2s}
+.fields input:focus,.fields textarea:focus{outline:none;border-color:var(--gold)}
+.fields textarea{min-height:88px;resize:vertical}
+.info-card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:16px;padding:24px;display:grid;gap:16px}
+.info-card h3{font-family:Syne,sans-serif;font-size:1.05rem;text-transform:uppercase;letter-spacing:.04em}
+.info-card p{color:var(--muted);font-size:.93rem}
+.info-card .wa-tag{color:var(--gold);font-weight:600}
+@media(max-width:860px){.checkout{grid-template-columns:1fr}}
+
+/* Sticky Order Bar */
+.bar{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;max-width:780px;margin:auto;background:rgba(20,27,25,.92);backdrop-filter:blur(12px);border:1px solid rgba(200,176,122,.45);border-radius:999px;padding:10px 12px 10px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+#msg{font-size:.92rem;color:var(--ink);overflow-wrap:anywhere}
+#msg a{color:var(--gold);text-decoration:underline;font-weight:600;margin-left:6px}
+@media(max-width:560px){.bar{border-radius:20px;flex-direction:column;align-items:stretch;padding:14px}}
+
+/* Closing Footer */
+.closing{position:relative;min-height:76svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(56px,8vw,96px) clamp(18px,4vw,44px) 48px;background:url('/static/images/hero-pasture.jpg') center bottom/cover no-repeat}
+.closing::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,19,18,.88) 0%,rgba(14,19,18,.52) 55%,rgba(14,19,18,.94) 100%);pointer-events:none}
+.closing>*{position:relative;z-index:2}
+.closing-word{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(4rem,16vw,14rem);line-height:.85;text-align:center;color:rgba(244,241,234,.9);letter-spacing:-.04em}
+.closing-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;border-top:1px solid var(--line);padding-top:24px;margin-top:40px}
+.closing-bottom h3{font-size:clamp(1.6rem,3vw,2.5rem);margin-bottom:12px}
+.meta-col{color:var(--muted);font-size:.9rem;display:grid;gap:4px}
+.meta-col a:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<header class="nav" id="navbar">
+  <a href="#top" class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v3l2 3v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l2-3V3z"/><path d="M7 13h10"/></svg>
+    <span id="name">{{ shop.name if shop.name and shop.name != 'Your Dairy Name' else 'Opal Dairy' }}</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#our-milk">Our Milk</a>
+    <a href="#horeca">Horeca</a>
+    <a href="#farms">Farms</a>
+    <a href="#order">Order</a>
+    <a href="#contacts">Contacts</a>
+  </nav>
+  <a class="pill-btn" href="#order">Submit a request &#8599;</a>
+</header>
+
+<section class="hero" id="top">
+  <div class="purity-word" aria-hidden="true">PURITY</div>
+  <div class="hero-stage">
+    <canvas id="bottle-canvas" aria-label="Interactive 3D Opal Dairy glass milk bottle. Drag to turn."></canvas>
+    <div class="drag-hint">Drag to turn</div>
+  </div>
+  <div class="hero-bottom">
+    <div class="hero-copy">
+      <span class="kicker">Premium farm-fresh whole milk</span>
+      <h1 class="display">From our pastures</h1>
+      <span class="script">only the purest milk</span>
+      <div class="hero-actions">
+        <a class="pill-btn" href="#order">Make a request</a>
+        <a class="scroll-cue" href="#our-milk">Scroll to explore &#8595;</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>2009</strong><span>Family farm since</span></div>
+      <div class="stat"><strong>4 &deg;C</strong><span>Chilled in 2 minutes</span></div>
+      <div class="stat"><strong>240</strong><span>Cows grazing on pasture</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section quote-sec" id="our-milk">
+  <div class="wrap reveal">
+    <blockquote class="display">&ldquo;The most honest milk you will ever <span class="script">pour</span>&rdquo;</blockquote>
+    <p class="quote-sub">A gentle approach to raising the herd, which we personally care for on the farm. Uncompromised freshness from morning milking straight to your doorstep.</p>
+    <div class="seal">From grass to glass &bull; 100% Pure</div>
+  </div>
+</section>
+
+<section class="section swirl-sec">
+  <div class="wrap reveal">
+    <h2 class="display">A creamy masterpiece in every drop</h2>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="split-media reveal">
+      <img src="/static/images/milk-bowl.jpg" alt="Fresh creamy milk in a dark ceramic bowl on rustic wood" loading="lazy">
+    </div>
+    <div class="split-copy reveal">
+      <span class="kicker">Perfect cream &bull; Freshness</span>
+      <h2 class="display">Natural taste combines with honest farming</h2>
+      <span class="script">for true milk lovers</span>
+      <p>No need to worry about the quality of your milk, ghee, or mawa &mdash; we have done all the work for you. Just enjoy the honest, rich taste.</p>
+    </div>
+  </div>
+</section>
+
+<section class="banner" style="background-image:url('/static/images/farmer-pouring.jpg')">
+  <div class="wrap reveal">
+    <span class="kicker">Expertise</span>
+    <h2 class="display">Raised by farmers for families</h2>
+    <p>The culmination of years of passion and dedication to the art of dairy farming &mdash; combining time-tested care with gentle chilling technology.</p>
+  </div>
+</section>
+
+<section class="banner top-align" id="horeca" style="background-image:url('/static/images/barista-horeca.jpg')">
+  <div class="wrap reveal">
+    <span class="script" style="font-size:clamp(1.5rem,2.6vw,2.2rem);display:block;margin-bottom:6px">perfect for barista masterpieces</span>
+    <h2 class="display">Horeca</h2>
+    <p>Perfect for culinary creations, specialty cafes, weddings, and festivals. Rich microfoam and consistent natural fat content every morning.</p>
+  </div>
+</section>
+
+<section class="banner top-align" id="farms" style="background-image:url('/static/images/our-farms.jpg')">
+  <div class="wrap reveal">
+    <span class="kicker">Our own land. Our own herd</span>
+    <h2 class="display">Our farms</h2>
+    <p>We raise our own herd on 400 acres of clean, green pasture far from the city. Blue sky, green meadows, spring water &mdash; quality at every stage.</p>
+  </div>
+</section>
+
+<section class="section order-sec" id="order">
+  <div class="wrap">
+    <div class="order-head reveal">
+      <div>
+        <span class="kicker">Daily morning delivery</span>
+        <h2 class="display">We combine the best</h2>
+      </div>
+      <p>Select fresh Milk (दूध), pure Ghee (घी), and Mawa (मावा), enter your delivery details, and send your order directly or via WhatsApp.</p>
+    </div>
+
+    <div class="cards" id="items"></div>
+
+    <div class="checkout">
+      <form class="form-box" id="who">
+        <h3>Delivery details</h3>
+        <div class="fields">
+          <input name="name" placeholder="Your name" autocomplete="name" required>
+          <input name="phone" placeholder="10-digit mobile" inputmode="numeric" pattern="[6-9][0-9]{9}" autocomplete="tel" required>
+          <textarea name="address" placeholder="Delivery address" required></textarea>
+        </div>
+      </form>
+      <div class="info-card">
+        <div>
+          <h3>Weddings &amp; bulk orders</h3>
+          <p>For large Horeca, wedding, or festival orders, message us a few days early with the date and quantity.</p>
+        </div>
+        <div>
+          <h3>Visit or message the dairy</h3>
+          <p id="address"></p>
+          <p id="hours"></p>
+          <p class="wa-tag" id="phone"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="closing" id="contacts">
+  <div class="closing-word" aria-hidden="true">OPAL</div>
+  <div class="closing-bottom">
+    <div>
+      <span class="script" style="font-size:clamp(1.4rem,2.4vw,2rem);display:block;margin-bottom:4px">the day is done</span>
+      <h3 class="display">See you in the morning</h3>
+      <a class="pill-btn" href="#order">Submit a request &#8599;</a>
+    </div>
+    <div class="meta-col">
+      <span id="footer-wa"></span>
+      <span id="footer-addr"></span>
+      <div style="display:flex;gap:16px;margin-top:8px">
+        <a href="#top">Back to top &#8593;</a>
+        <a href="/admin">Owner Admin</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="bar">
+  <span id="msg" role="status">Nothing added yet</span>
+  <button class="pill-btn" id="send">Place order</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Navbar scroll state
+const navbar = document.getElementById("navbar");
+addEventListener("scroll", () => navbar.classList.toggle("scrolled", scrollY > 40), {passive: true});
+
+// Scroll reveal
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+}, {threshold: 0.14});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// Interactive 3D Opal Dairy Milk Bottle on Wooden Stump
+try {
+  const canvas = document.getElementById("bottle-canvas");
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+  camera.position.set(0, 1.5, 7.6);
+  camera.lookAt(0, 0.9, 0);
+
+  scene.add(new THREE.HemisphereLight(0xfff8ea, 0x1b2b24, 1.15));
+  const key = new THREE.DirectionalLight(0xfff4df, 1.35);
+  key.position.set(4, 6, 5);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0x88b4a0, 0.65);
+  rim.position.set(-5, 3, -3);
+  scene.add(rim);
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  // Wooden stump base
+  const stumpMat = new THREE.MeshStandardMaterial({color: 0x3b2c20, roughness: 0.9, metalness: 0.05});
+  const stump = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.28, 0.72, 48), stumpMat);
+  stump.position.y = -0.36;
+  group.add(stump);
+  const stumpTop = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.12, 0.04, 48), new THREE.MeshStandardMaterial({color: 0x6e533c, roughness: 0.85}));
+  stumpTop.position.y = 0.01;
+  group.add(stumpTop);
+
+  // Milk inside bottle
+  const milkMat = new THREE.MeshPhongMaterial({color: 0xf6f1e4, shininess: 40});
+  const milkBody = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 1.65, 48), milkMat);
+  milkBody.position.y = 0.86;
+  group.add(milkBody);
+  const milkShoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.68, 0.42, 48), milkMat);
+  milkShoulder.position.y = 1.89;
+  group.add(milkShoulder);
+
+  // Outer glass shell
+  const glassMat = new THREE.MeshPhongMaterial({color: 0xffffff, transparent: true, opacity: 0.24, shininess: 180, specular: 0xffffff});
+  const glassBody = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 1.72, 48), glassMat);
+  glassBody.position.y = 0.89;
+  group.add(glassBody);
+  const glassShoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.72, 0.54, 48), glassMat);
+  glassShoulder.position.y = 2.02;
+  group.add(glassShoulder);
+  const glassNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.52, 48), glassMat);
+  glassNeck.position.y = 2.55;
+  group.add(glassNeck);
+
+  // Gold cap
+  const capMat = new THREE.MeshStandardMaterial({color: 0xc8a45a, roughness: 0.28, metalness: 0.85});
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.24, 48), capMat);
+  cap.position.y = 2.86;
+  group.add(cap);
+
+  // Procedural Emerald & Gold Label Texture
+  const lc = document.createElement("canvas");
+  lc.width = 1024; lc.height = 512;
+  const ctx = lc.getContext("2d");
+  ctx.fillStyle = "#163a2a";
+  ctx.fillRect(0, 0, 1024, 512);
+  ctx.strokeStyle = "#c8b07a";
+  ctx.lineWidth = 5;
+  ctx.strokeRect(24, 24, 976, 464);
+  ctx.fillStyle = "#f4f1ea";
+  ctx.font = "bold 96px Georgia, serif";
+  ctx.textAlign = "center";
+  ctx.fillText("OPAL", 512, 175);
+  ctx.fillStyle = "#c8b07a";
+  ctx.font = "bold 30px sans-serif";
+  ctx.fillText("D A I R Y", 512, 225);
+  ctx.font = "22px sans-serif";
+  ctx.fillText("FARM-FRESH WHOLE MILK", 512, 275);
+  // Subtle pasture hills artwork on label
+  ctx.strokeStyle = "#c8b07a";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(60, 410);
+  ctx.quadraticCurveTo(280, 320, 512, 385);
+  ctx.quadraticCurveTo(750, 440, 964, 355);
+  ctx.stroke();
+
+  const labelTex = new THREE.CanvasTexture(lc);
+  const labelMat = new THREE.MeshStandardMaterial({map: labelTex, roughness: 0.5, metalness: 0.1});
+  const label = new THREE.Mesh(new THREE.CylinderGeometry(0.73, 0.73, 1.05, 48, 1, true), labelMat);
+  label.position.y = 0.88;
+  label.rotation.y = -Math.PI / 2;
+  group.add(label);
+
+  let drag = null;
+  const spin = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.005;
+  canvas.onpointerdown = e => { drag = e.clientX; canvas.setPointerCapture(e.pointerId); };
+  canvas.onpointermove = e => { if (drag !== null) { group.rotation.y += (e.clientX - drag) * 0.012; drag = e.clientX; } };
+  canvas.onpointerup = canvas.onpointercancel = () => drag = null;
+
+  (function loop() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (w && h && (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio()))) {
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    if (drag === null) group.rotation.y += spin;
+    renderer.render(scene, camera);
+    requestAnimationFrame(loop);
+  })();
+} catch (e) {
+  document.getElementById("bottle-canvas").hidden = true;
+}
+
+// Shop data & ordering logic (connected to Flask /api/orders)
+const SHOP = {{ shop|tojson }};
+const svg = p => `<svg viewBox="0 0 100 100" aria-hidden="true" stroke="#c8b07a" stroke-width="2.5" stroke-linejoin="round">${p}</svg>`;
+const ITEMS = [
+  {n:"दूध", en:"Milk", unit:"litre", step:.5, rate:0, art:'<path fill="#1f2d28" d="M36 14h28v12l10 16v46H26V42l10-16z"/><path fill="#f4f1ea" d="M26 56q12-8 24 0t24 0v32H26z"/><path fill="#c8b07a" d="M32 8h36v8H32z"/>'},
+  {n:"घी", en:"Ghee", unit:"kg", step:.25, rate:0, art:'<rect fill="#c89e3c" x="24" y="30" width="52" height="60" rx="14"/><rect fill="#163a2a" x="28" y="14" width="44" height="16" rx="4"/><rect fill="#f4f1ea" x="32" y="48" width="36" height="22" rx="6"/>'},
+  {n:"मावा", en:"Mawa", unit:"kg", step:.25, rate:0, art:'<ellipse fill="#24312d" cx="50" cy="78" rx="44" ry="12"/><path fill="#ede0bd" d="M18 52l18-10h26v24L44 76H18z"/><path fill="#d9c38e" d="M52 40l14-9h20v24l-14 9H52z"/><path fill="none" d="M18 52h26v24M44 52l18-10M52 40h20v24M72 40l14-9"/>'}
+];
+{{ rates|tojson }}.forEach((r, i) => ITEMS[i].rate = r);
+
+const $ = id => document.getElementById(id), qty = ITEMS.map(() => 0);
+if (SHOP.name && SHOP.name !== "Your Dairy Name") $("name").textContent = SHOP.name;
+$("address").textContent = SHOP.address || "Shop address goes here";
+$("hours").textContent = SHOP.hours || "Opening hours go here";
+const waText = SHOP.whatsapp ? "WhatsApp: +" + SHOP.whatsapp : "WhatsApp not configured yet";
+$("phone").textContent = waText;
+$("footer-wa").textContent = waText;
+$("footer-addr").textContent = SHOP.address || "";
+
+const chosen = () => ITEMS.map((it, i) => qty[i] ? `${it.en}: ${qty[i]} ${it.unit}` : "").filter(Boolean);
+
+ITEMS.forEach((it, i) => {
+  const d = document.createElement("article");
+  d.className = "card";
+  d.innerHTML = `<div class="card-art">${svg(it.art)}</div>
+    <div>
+      <div class="card-title"><h3>${it.en}</h3><span class="hi">${it.n}</span></div>
+      <p class="rate">${it.rate ? "₹" + it.rate + " per " + it.unit : "Ask for today’s rate"}</p>
+    </div>
+    <div class="qty"><button type="button" aria-label="Less ${it.en}">&minus;</button><output>0 ${it.unit}</output><button type="button" aria-label="More ${it.en}">+</button></div>`;
+  d.querySelectorAll("button").forEach((b, k) => b.onclick = () => {
+    qty[i] = Math.max(0, qty[i] + (k ? it.step : -it.step));
+    d.querySelector("output").textContent = qty[i] + " " + it.unit;
+    d.classList.toggle("on", qty[i] > 0);
+    $("msg").textContent = chosen().join(", ") || "Nothing added yet";
+  });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    d.onpointermove = e => {
+      const b = d.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
+      d.style.transform = `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+    };
+    d.onpointerleave = () => d.style.transform = "";
+  }
+  $("items").append(d);
+});
+
+$("send").onclick = async () => {
+  const f = $("who"), say = t => $("msg").textContent = t;
+  if (!chosen().length) return say("Press + to add an item first");
+  if (!f.reportValidity()) return;
+  $("send").disabled = true;
+  try {
+    const res = await fetch("/api/orders", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({...Object.fromEntries(new FormData(f)), qty})
+    });
+    const d = await res.json();
+    if (!res.ok) return say(d.error);
+    say(`Order #${d.id} received` + (d.total !== null ? `, total ₹${d.total}` : ""));
+    if (SHOP.whatsapp) {
+      const a = document.createElement("a");
+      a.textContent = "Also send on WhatsApp";
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.href = "https://wa.me/" + SHOP.whatsapp + "?text=" + encodeURIComponent(`Order #${d.id}: ${d.items}`);
+      $("msg").append(a);
+    }
+    qty.fill(0);
+    document.querySelectorAll(".card").forEach((c, i) => {
+      c.classList.remove("on");
+      c.querySelector("output").textContent = "0 " + ITEMS[i].unit;
+    });
+  } catch (e) {
+    say("Could not send. Check your internet and try again.");
+  } finally {
+    $("send").disabled = false;
+  }
+};
+</script>
+</body>
+</html>
